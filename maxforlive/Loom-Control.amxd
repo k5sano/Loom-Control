@@ -1,0 +1,487 @@
+{
+  "patcher": {
+    "fileversion": 1,
+    "appversion": {
+      "major": 8,
+      "minor": 6,
+      "revision": 0,
+      "architecture": "x64",
+      "modernui": 1
+    },
+    "classnamespace": "box",
+    "rect": [100.0, 100.0, 900.0, 700.0],
+    "bglocked": 0,
+    "openinpresentation": 1,
+    "default_fontsize": 12.0,
+    "default_fontname": "Arial",
+    "gridonopen": 1,
+    "gridsize": [15.0, 15.0],
+    "gridsnaponopen": 1,
+    "objectsnaponopen": 1,
+    "statusbarvisible": 2,
+    "toolbarvisible": 1,
+    "lefttoolbarpinned": 0,
+    "toptoolbarpinned": 0,
+    "righttoolbarpinned": 0,
+    "bottomtoolbarpinned": 0,
+    "toolbars_unpinned_last_save": 0,
+    "tallnewobj": 0,
+    "boxanimatetime": 200,
+    "enablehscroll": 1,
+    "enablevscroll": 1,
+    "devicewidth": 740,
+    "description": "Loom — Octatrack MIDI macro controller",
+    "digest": "Loom Control Surface for Octatrack via MIDI CC",
+    "tags": "Loom Octatrack MIDI macro",
+    "style": "",
+    "subpatcher_template": "",
+    "boxes": [
+      {
+        "box": {
+          "id": "obj-node",
+          "maxclass": "newobj",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", ""],
+          "patching_rect": [30.0, 30.0, 200.0, 22.0],
+          "text": "node.script loom-bridge.js"
+        }
+      },
+      {
+        "box": {
+          "id": "obj-title",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [15.0, 10.0, 200.0, 24.0],
+          "presentation": 1,
+          "presentation_rect": [10.0, 5.0, 120.0, 24.0],
+          "text": "LOOM",
+          "fontsize": 16.0,
+          "fontface": 1,
+          "textcolor": [0.9, 0.9, 0.9, 1.0]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-status",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [250.0, 10.0, 200.0, 20.0],
+          "presentation": 1,
+          "presentation_rect": [130.0, 8.0, 150.0, 20.0],
+          "text": "disconnected",
+          "textcolor": [1.0, 0.4, 0.4, 1.0]
+        }
+      },
+      {
+        "box": {
+          "id": "obj-connect",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", ""],
+          "parameter_enable": 1,
+          "patching_rect": [30.0, 60.0, 80.0, 22.0],
+          "presentation": 1,
+          "presentation_rect": [640.0, 5.0, 80.0, 22.0],
+          "text": "Connect",
+          "texton": "Connected",
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "Connect",
+              "parameter_longname": "Connect",
+              "parameter_type": 2,
+              "parameter_mmax": 1.0
+            }
+          }
+        }
+      },
+      {
+        "box": {
+          "comment": "Scene Morph — crossfader A/B",
+          "id": "obj-morph-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [15.0, 90.0, 150.0, 20.0],
+          "presentation": 1,
+          "presentation_rect": [10.0, 35.0, 120.0, 20.0],
+          "text": "Scene Morph",
+          "fontface": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-morph",
+          "maxclass": "live.slider",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "float"],
+          "parameter_enable": 1,
+          "patching_rect": [15.0, 115.0, 710.0, 30.0],
+          "presentation": 1,
+          "presentation_rect": [10.0, 55.0, 720.0, 30.0],
+          "orientation": 1,
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "SceneMorph",
+              "parameter_longname": "SceneMorph",
+              "parameter_type": 0,
+              "parameter_mmin": 0.0,
+              "parameter_mmax": 127.0,
+              "parameter_initial": [0.0],
+              "parameter_unitstyle": 0
+            }
+          }
+        }
+      },
+      {
+        "box": {
+          "comment": "Filter Sweep — global filter",
+          "id": "obj-filter-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [15.0, 155.0, 150.0, 20.0],
+          "presentation": 1,
+          "presentation_rect": [10.0, 95.0, 120.0, 20.0],
+          "text": "Filter Sweep",
+          "fontface": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-filter",
+          "maxclass": "live.slider",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "float"],
+          "parameter_enable": 1,
+          "patching_rect": [15.0, 180.0, 710.0, 30.0],
+          "presentation": 1,
+          "presentation_rect": [10.0, 115.0, 720.0, 30.0],
+          "orientation": 1,
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "FilterSweep",
+              "parameter_longname": "FilterSweep",
+              "parameter_type": 0,
+              "parameter_mmin": 0.0,
+              "parameter_mmax": 127.0,
+              "parameter_initial": [127.0],
+              "parameter_unitstyle": 0
+            }
+          }
+        }
+      },
+      {
+        "box": {
+          "comment": "Track Level",
+          "id": "obj-level-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [15.0, 220.0, 150.0, 20.0],
+          "presentation": 1,
+          "presentation_rect": [10.0, 155.0, 120.0, 20.0],
+          "text": "Track Level",
+          "fontface": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-level",
+          "maxclass": "live.slider",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "float"],
+          "parameter_enable": 1,
+          "patching_rect": [15.0, 245.0, 710.0, 30.0],
+          "presentation": 1,
+          "presentation_rect": [10.0, 175.0, 720.0, 30.0],
+          "orientation": 1,
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "TrackLevel",
+              "parameter_longname": "TrackLevel",
+              "parameter_type": 0,
+              "parameter_mmin": 0.0,
+              "parameter_mmax": 127.0,
+              "parameter_initial": [100.0],
+              "parameter_unitstyle": 0
+            }
+          }
+        }
+      },
+      {
+        "box": {
+          "comment": "Mute Groups",
+          "id": "obj-mute-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [15.0, 290.0, 150.0, 20.0],
+          "presentation": 1,
+          "presentation_rect": [10.0, 215.0, 120.0, 20.0],
+          "text": "Mute Groups",
+          "fontface": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-mute1",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", ""],
+          "parameter_enable": 1,
+          "patching_rect": [15.0, 315.0, 80.0, 30.0],
+          "presentation": 1,
+          "presentation_rect": [10.0, 237.0, 80.0, 30.0],
+          "text": "Drums",
+          "texton": "DRUMS",
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "MuteA",
+              "parameter_longname": "MuteA",
+              "parameter_type": 2,
+              "parameter_mmax": 1.0
+            }
+          }
+        }
+      },
+      {
+        "box": {
+          "id": "obj-mute2",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", ""],
+          "parameter_enable": 1,
+          "patching_rect": [105.0, 315.0, 80.0, 30.0],
+          "presentation": 1,
+          "presentation_rect": [100.0, 237.0, 80.0, 30.0],
+          "text": "Bass",
+          "texton": "BASS",
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "MuteB",
+              "parameter_longname": "MuteB",
+              "parameter_type": 2,
+              "parameter_mmax": 1.0
+            }
+          }
+        }
+      },
+      {
+        "box": {
+          "id": "obj-mute3",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", ""],
+          "parameter_enable": 1,
+          "patching_rect": [195.0, 315.0, 80.0, 30.0],
+          "presentation": 1,
+          "presentation_rect": [190.0, 237.0, 80.0, 30.0],
+          "text": "Synths",
+          "texton": "SYNTHS",
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "MuteC",
+              "parameter_longname": "MuteC",
+              "parameter_type": 2,
+              "parameter_mmax": 1.0
+            }
+          }
+        }
+      },
+      {
+        "box": {
+          "id": "obj-mute4",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", ""],
+          "parameter_enable": 1,
+          "patching_rect": [285.0, 315.0, 80.0, 30.0],
+          "presentation": 1,
+          "presentation_rect": [280.0, 237.0, 80.0, 30.0],
+          "text": "FX",
+          "texton": "FX",
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "MuteD",
+              "parameter_longname": "MuteD",
+              "parameter_type": 2,
+              "parameter_mmax": 1.0
+            }
+          }
+        }
+      },
+      {
+        "box": {
+          "comment": "Pattern",
+          "id": "obj-pattern-label",
+          "maxclass": "comment",
+          "numinlets": 1,
+          "numoutlets": 0,
+          "patching_rect": [15.0, 360.0, 150.0, 20.0],
+          "presentation": 1,
+          "presentation_rect": [10.0, 280.0, 80.0, 20.0],
+          "text": "Pattern",
+          "fontface": 1
+        }
+      },
+      {
+        "box": {
+          "id": "obj-pattern-num",
+          "maxclass": "live.numbox",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", "float"],
+          "parameter_enable": 1,
+          "patching_rect": [15.0, 385.0, 50.0, 22.0],
+          "presentation": 1,
+          "presentation_rect": [80.0, 278.0, 50.0, 22.0],
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "Pattern",
+              "parameter_longname": "Pattern",
+              "parameter_type": 1,
+              "parameter_mmin": 0.0,
+              "parameter_mmax": 127.0,
+              "parameter_initial": [0.0],
+              "parameter_unitstyle": 0
+            }
+          }
+        }
+      },
+      {
+        "box": {
+          "id": "obj-trans-cut",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", ""],
+          "parameter_enable": 1,
+          "patching_rect": [80.0, 385.0, 60.0, 22.0],
+          "presentation": 1,
+          "presentation_rect": [140.0, 278.0, 60.0, 22.0],
+          "text": "Cut",
+          "texton": "Cut",
+          "mode": 0,
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "TransCut",
+              "parameter_longname": "TransCut",
+              "parameter_type": 2,
+              "parameter_mmax": 1.0
+            }
+          }
+        }
+      },
+      {
+        "box": {
+          "id": "obj-trans-fade",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", ""],
+          "parameter_enable": 1,
+          "patching_rect": [150.0, 385.0, 60.0, 22.0],
+          "presentation": 1,
+          "presentation_rect": [210.0, 278.0, 60.0, 22.0],
+          "text": "Fade",
+          "texton": "Fade",
+          "mode": 0,
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "TransFade",
+              "parameter_longname": "TransFade",
+              "parameter_type": 2,
+              "parameter_mmax": 1.0
+            }
+          }
+        }
+      },
+      {
+        "box": {
+          "id": "obj-trans-filter",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", ""],
+          "parameter_enable": 1,
+          "patching_rect": [220.0, 385.0, 60.0, 22.0],
+          "presentation": 1,
+          "presentation_rect": [280.0, 278.0, 60.0, 22.0],
+          "text": "Filter",
+          "texton": "Filter",
+          "mode": 0,
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "TransFilter",
+              "parameter_longname": "TransFilter",
+              "parameter_type": 2,
+              "parameter_mmax": 1.0
+            }
+          }
+        }
+      },
+      {
+        "box": {
+          "id": "obj-snapshot",
+          "maxclass": "live.text",
+          "numinlets": 1,
+          "numoutlets": 2,
+          "outlettype": ["", ""],
+          "parameter_enable": 1,
+          "patching_rect": [600.0, 385.0, 120.0, 30.0],
+          "presentation": 1,
+          "presentation_rect": [600.0, 275.0, 120.0, 28.0],
+          "text": "Save Snapshot",
+          "texton": "Saved!",
+          "mode": 0,
+          "saved_attribute_attributes": {
+            "valueof": {
+              "parameter_shortname": "Snapshot",
+              "parameter_longname": "Snapshot",
+              "parameter_type": 2,
+              "parameter_mmax": 1.0
+            }
+          }
+        }
+      }
+    ],
+    "lines": [],
+    "parameters": {
+      "parameterbanks": {
+        "0": {
+          "index": 0,
+          "name": "Loom",
+          "parameters": [
+            "SceneMorph",
+            "FilterSweep",
+            "TrackLevel",
+            "MuteA",
+            "MuteB",
+            "MuteC",
+            "MuteD",
+            "Pattern"
+          ]
+        }
+      }
+    },
+    "dependency_cache": [
+      {
+        "name": "loom-bridge.js",
+        "bootpath": ".",
+        "type": "TEXT",
+        "implicit": 1
+      }
+    ]
+  }
+}

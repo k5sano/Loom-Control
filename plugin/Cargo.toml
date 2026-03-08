@@ -1,0 +1,19 @@
+[workspace]
+members = ["xtask"]
+
+[package]
+name = "loom-control"
+version = "0.1.0"
+edition = "2021"
+authors = ["k5sano"]
+description = "Loom — Octatrack MKII control surface VST3 plugin"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", features = ["assert_process_allocs"] }
+nih_plug_egui = { git = "https://github.com/robbert-vdh/nih-plug.git" }
+serde_json = "1"
+dirs = "5"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif"] }
